@@ -26,7 +26,7 @@ According to fabric v.1.4 [documentation](https://hyperledger-fabric.readthedocs
 1. Docker — version 17.06.2-ce or greater
 1. Docker Compose — version 1.14.0 or greater
 1. Golang — version 1.12.x
-1. Nodejs — version 8.x (other versions are not in support yet)
+1. Nodejs — version 8.9.4+ or 10.15.3+
 1. NPM — version 5.x
 1. Python 2.7
 1. Pip
@@ -43,20 +43,52 @@ Optionally the machine can be rebooted
 sudo reboot
 ```
 
-```console
- sudo apt-get install curl apt-transport-https ca-certificates software-properties-common 
-```
-
 
 ## Curl
 
 ```console
 sudo apt-get install curl
 ```
+```console
+curl --version
+```
+
 ***
 ## Git
 
 ## Docker
+
+### Docker Prerequisites
+
+```console
+ sudo apt-get install apt-transport-https ca-certificates software-properties-common 
+```
+
+
+Adding the GPG key of the official Docker repository to the system:
+```console
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+```
+
+Add the Docker repository to APT sources:
+
+```console
+sudo add-apt-repository “deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable”
+```
+Updating the APT sources
+
+```console
+sudo apt update
+```
+Checking that the installation sources are from the Docker repo instead of the default Ubuntu repo:
+
+```console
+apt-cache policy docker-ce
+```
+Docker CE installation
+```console
+sudo apt install -y docker-ce
+```
 
 Docker version 17.06.2-ce or greater is required for the Hyperledger Fabric 1.4.x
 
@@ -71,6 +103,9 @@ Once the installation finishes, start and enable the Docker engine with the comm
 sudo systemctl start docker
 sudo systemctl enable docker
 ```
+```console
+sudo systemctl status docker
+```
 
 
 
@@ -79,8 +114,11 @@ Next, you need to add your user to the Docker group. If you don’t do this, you
 ```console
 sudo usermod -aG docker $USER
 ```
+Check that the user is added to docker group
 
-
+```console
+ id -nG
+```
 
 ## Docker Compose
 
@@ -95,17 +133,25 @@ Set permissions
 sudo chmod +x /usr/local/bin/docker-compose
 ```
 
-
-
 ```console
 docker-compose --version 
 ```
 
-
-
 ## Go (Golang)
 
 ## Node
+
+Hyperledger Fabric SDK for Node.js, version 8 is supported from 8.9.4 and higher. Node.js version 10 is supported from 10.15.3 and higher.
+
+
+## Python 2.7
+
+Python 2.7 is required for Node.js to compile. 
+
+```console
+sudo apt-get install python-minimal 
+```
+
 
 # Hyperledger Fabric
 
@@ -117,6 +163,11 @@ curl -sSL http://bit.ly/2ysbOFE | bash -s 1.4.4
 ```console
 curl -sSL http://bit.ly/2ysbOFE | bash -s 2.0.0
 ```
+latest
+```console
+curl -sSL http://bit.ly/2ysbOFE | bash -s
+```
+
 ```console
 sudo chmod 777 -R fabric-samples 
 ```
