@@ -136,12 +136,92 @@ sudo chmod +x /usr/local/bin/docker-compose
 ```console
 docker-compose --version 
 ```
+```console
+docker run hello-world
+```
+
 
 ## Go (Golang)
+[https://golang.org/dl/](https://golang.org/dl/)
+
+```console
+curl -O https://dl.google.com/go/go1.13.10.linux-amd64.tar.gz
+```
+Unzip file in /usr/local
+```console
+sudo tar  -zxvf go1.13.10.linux-amd64.tar.gz -C /usr/local
+```
+After the previous step is finished is good practice delete downloaded file
+```console
+rm go1.13.6.linux-amd64.tar.gz -f
+```
+### Setup Environment variables
+* GOROOT is the location where Go package is installed on your system.
+* GOPATH is the location of your work directory. 
+* Now set the PATH variable to access go binary system wide.
+```console
+export GOROOT=/usr/local/go
+export GOPATH=$HOME/go
+export PATH=$GOPATH/bin:$GOROOT/bin:$PATH
+```
+Update the terminal session without restart it:
+```console
+source ~/.profile
+```
+
+//echo 'export GOROOT=/usr/local/go' | sudo tee -a /etc/profile
+//echo 'export GOROOT=/usr/local/go' >> ~/.bashrc
+//echo 'export GOPATH=$HOME/go' >> ~/.bashrc
+//echo 'export PATH=$GOPATH/bin:$PATH' >> ~/.bashrc
+
+
+### Verify Installation
+```console
+go version
+```
+```console
+go env 
+```
+
+
+
+### Repository
+If you're using Ubuntu 18.04 LTS or 19.10 on amd64, arm64, armhf or i386, then you can use the longsleep/golang-backports PPA and install Go 1.14.
+
+```console
+sudo add-apt-repository ppa:longsleep/golang-backports
+sudo apt update
+sudo apt install golang-go
+
+```
+
+
+### Snap
+
+```console
+sudo snap install --classic go
+```
+
 
 ## Node
 
 Hyperledger Fabric SDK for Node.js, version 8 is supported from 8.9.4 and higher. Node.js version 10 is supported from 10.15.3 and higher.
+
+curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
+sudo apt-get install -y nodejs
+
+```console
+sudo apt install -y build-essential
+```
+```console
+node --version 
+```
+
+## Npm
+
+```console
+npm install --global grpc
+```
 
 
 ## Python 2.7
@@ -156,6 +236,7 @@ sudo apt-get install python-minimal
 # Hyperledger Fabric
 
 ## Install Samples and Binaries
+curl -sSL http://bit.ly/2ysbOFE | bash -s -- <fabric_version> <fabric-ca_version> <thirdparty_version>
 
 ```console
 curl -sSL http://bit.ly/2ysbOFE | bash -s 1.4.4
