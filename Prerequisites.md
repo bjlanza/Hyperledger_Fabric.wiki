@@ -96,7 +96,6 @@ Docker version 17.06.2-ce or greater is required for the Hyperledger Fabric 1.4.
 docker --version 
 ```
 
-
 Once the installation finishes, start and enable the Docker engine with the commands:
 
 ```console
@@ -106,8 +105,6 @@ sudo systemctl enable docker
 ```console
 sudo systemctl status docker
 ```
-
-
 
 Next, you need to add your user to the Docker group. If you don’t do this, you’ll only be able to run the Docker command with sudo, which can lead to security issues. To add your user to the Docker group, issue the command:
 
@@ -149,11 +146,11 @@ curl -O https://dl.google.com/go/go1.13.10.linux-amd64.tar.gz
 ```
 Unzip file in /usr/local
 ```console
-sudo tar  -zxvf go1.13.10.linux-amd64.tar.gz -C /usr/local
+sudo tar -zxvf go1.13.10.linux-amd64.tar.gz -C /usr/local
 ```
 After the previous step is finished is good practice delete downloaded file
 ```console
-rm go1.13.6.linux-amd64.tar.gz -f
+rm go1.13.10.linux-amd64.tar.gz -f
 ```
 ### Setup Environment variables
 * GOROOT is the location where Go package is installed on your system.
