@@ -204,8 +204,12 @@ sudo snap install --classic go
 
 Hyperledger Fabric SDK for Node.js, version 8 is supported from 8.9.4 and higher. Node.js version 10 is supported from 10.15.3 and higher.
 
-curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
+```console
+curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -  
 sudo apt-get install -y nodejs
+```
+
+
 
 ```console
 sudo apt install -y build-essential
@@ -213,6 +217,11 @@ sudo apt install -y build-essential
 ```console
 node --version 
 ```
+### Snap
+```console
+sudo snap install node --channel=10/stable --classic
+```
+
 
 ## Npm
 
