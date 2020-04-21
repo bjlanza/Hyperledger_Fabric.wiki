@@ -209,8 +209,6 @@ curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
 sudo apt-get install -y nodejs
 ```
 
-
-
 ```console
 sudo apt install -y build-essential
 ```
@@ -225,7 +223,9 @@ sudo snap install node --channel=10/stable --classic
 
 ## Npm
 
+
 ```console
+#If problems npm -g config set user root
 npm install --global grpc
 ```
 
