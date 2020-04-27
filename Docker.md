@@ -10,7 +10,7 @@ docker ps -q | xargs docker inspect --format '{{ .Id }} - {{ .Name }} - {{ .Netw
 docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
 
 docker ps --all --format "table {{.ID}}\t{{.Names}}\t{{.CreatedAt}}\t{{.Status}}\t{{.RunningFor}}"
-
+```
 ```console
 docker ps -a --format "table {{.ID}}\t{{.Names}}\t{{.CreatedAt}}\t{{.Ports}}" | (read -r; printf "%s\n" "$REPLY"; sort -k 3 -r)
 
