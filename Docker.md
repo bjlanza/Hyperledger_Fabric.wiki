@@ -14,6 +14,7 @@ docker ps --all --format "table {{.ID}}\t{{.Names}}\t{{.CreatedAt}}\t{{.Status}}
 ```console
 docker ps -a --format "table {{.ID}}\t{{.Names}}\t{{.CreatedAt}}\t{{.Ports}}" | (read -r; printf "%s\n" "$REPLY"; sort -k 3 -r)
 
+## 
 docker ps -a --format "table {{.ID}}\t{{.Names}}\t{{.CreatedAt}}\t{{.Ports}}" | (read -r; printf "%s\n" "$REPLY"; sort -k 2)
 
 ```
@@ -33,3 +34,12 @@ Placeholder	Meaning
 .RunningFor	Print the time elapsed since the container was started  
 .Size	Print container disk size  
 .Status	Print current container status  
+
+
+## Delete all images
+
+```console
+docker rmi $(docker images -a -q)
+```
+
+
