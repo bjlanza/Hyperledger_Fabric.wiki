@@ -73,6 +73,9 @@ peer chaincode package -n mycc -p github.com/chaincode/chaincode_example02/go -v
 ]
 
 ```
+``` console
+peer chaincode instantiate -o orderer.example.com:7050 --tls --cafile $ORDERER_CA -C mychannel -n marblesp -v 1.0 -c '{"Args":["init"]}' -P "OR('Org1MSP.member','Org2MSP.member')" --collections-config  $GOPATH/src/github.com/chaincode/marbles02_private/collections_config.json
+```
 
 * **name:** Collection name  
 * **policy:** Defines the peers of the organization that can have a collection  
@@ -85,3 +88,19 @@ Likewise
 * peer chaincode instantiate ... --collections-config collection.json
 * peer chaincode invoke ... -c '{"Args":["write"]}' --transient '{"key1":{"price":99, ... }} | base64'
 * peer chaincode query ... -c '{"Args":["read","key1"]}'
+
+In this way, you can define a collection in chaincode.  
+And by coding GetPrivateData(collection,key) and PutPrivateData(collection,key,value) functions directly in chaincode... to deal with private-data.  
+Private-data is not included in the transaction submitted to the orderer. That is, it is not included in the block of the channel!  
+So, availability is important for endorse-peer to distribute private-data. (Or, risk of loss)  
+In other words, you need to set the availability well with the maxPeerCount and requiredPeerCount properties.  
+The endorse-peer distributes private-data between organizations as well.  
+
+## Modify or upgrade chaincode
+``` console
+peer chaincode instantiate -o {orderer주소} -C {channel이름} -n {chaincode새이름2} -l java -v 2.0 -c '{"function":"init","Args":[ ... ]}' -P 'AND ("Org1.member","Org2.member", ... )'
+```
+``` console
+peer chaincode upgrade -o orderer.example.com:7050 --tls $CORE_PEER_TLS_ENABLED --cafile $ORDERER_CA -C $CHANNEL_NAME -n mycc -v 2.0 -c '{"Args":["init","a","90","b","210"]}' -P "OR ('Org1MSP.peer','Org2MSP.peer','Org3MSP.peer')"
+```
+You can see that a new container has appeared with docker ps.
