@@ -252,3 +252,109 @@ Profiles:
                 - *Org1
                 - *Org2
 ```
+## Configure Ordering service (Kafka)
+* Orderer.OrdererType is set to kafka
+* Orderer.Kafka.Brokers
+* Orderer.AbsoluteMaxBytes
+
+### Kafka
+``` Javascript
+- KAFKA_UNCLEAN_LEADER_ELECTION_ENABLE=false
+- KAFKA_MIN_INSYNC_REPLICAS=1
+- KAFKA_DEFAULT_REPLICATION_FACTOR=1
+- KAFKA_MESSAGE_MAX_BYTES=1048576 # 1 * 1024 * 1024 B
+- KAFKA_REPLICA_FETCH_MAX_BYTES=1048576 # 1 * 1024 * 1024 B
+- KAFKA_LOG_RETENTION_MS=-1
+```
+### Orderer
+``` Javascript
+- ORDERER_KAFKA_TOPIC_REPLICATIONFACTOR=1
+- ORDERER_KAFKA_VERBOSE=true
+- ORDERER_KAFKA_TLS_ENABLED=true
+- ORDERER_KAFKA_TLS_PRIVATEKEY_FILE=/var/hyperledger/orderer/kafka/tls/client.key
+- ORDERER_KAFKA_TLS_CERTIFICATE_FILE=/var/hyperledger/orderer/kafka/tls/client.crt
+- ORDERER_KAFKA_TLS_ROOTCAS_FILE=/var/hyperledger/orderer/kafka/tls/ca.crt
+```
+
+First, you can set various things in the 'configtx.yaml', 'core.yaml', and 'orderer.yaml' of the environment variable'FABRIC_CFG_PATH'.  
+OrdererType: kafka  
+
+After'orderer image','MSP creation','.yaml setting','genesis.block creation',  
+You can do this by bootstrapping docker-compose -f docker.yaml up -d --no-deps orderer.example.com.  
+
+## Configure Hyperledger Fabric containers
+
+``` javascript
+services:
+  peer-base:
+    image: hyperledger/fabric-peer:$IMAGE_TAG
+    environment:
+      - CORE_VM_ENDPOINT=unix:///host/var/run/docker.sock
+      # the following setting starts chaincode containers on the same
+      # bridge network as the peers
+      # https://docs.docker.com/compose/networking/
+      - CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE=${COMPOSE_PROJECT_NAME}_byfn
+      - FABRIC_LOGGING_SPEC=INFO
+      #- FABRIC_LOGGING_SPEC=DEBUG
+      - CORE_PEER_TLS_ENABLED=true
+      - CORE_PEER_GOSSIP_USELEADERELECTION=true
+      - CORE_PEER_GOSSIP_ORGLEADER=false
+      - CORE_PEER_PROFILE_ENABLED=true
+      - CORE_PEER_TLS_CERT_FILE=/etc/hyperledger/fabric/tls/server.crt
+      - CORE_PEER_TLS_KEY_FILE=/etc/hyperledger/fabric/tls/server.key
+      - CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/tls/ca.crt
+
+      - CORE_PEER_ID=peer0.org1.example.com
+      - CORE_PEER_ADDRESS=peer0.org1.example.com:7051
+      - CORE_PEER_LISTENADDRESS=0.0.0.0:7051
+      - CORE_PEER_CHAINCODEADDRESS=peer0.org1.example.com:7052
+      - CORE_PEER_CHAINCODELISTENADDRESS=0.0.0.0:7052
+      - CORE_PEER_GOSSIP_BOOTSTRAP=peer1.org1.example.com:8051
+      - CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer0.org1.example.com:7051
+      - CORE_PEER_LOCALMSPID=Org1MSP
+    working_dir: /opt/gopath/src/github.com/hyperledger/fabric/peer
+    command: peer node start
+
+  orderer-base:
+    image: hyperledger/fabric-orderer:$IMAGE_TAG
+    environment:
+      - FABRIC_LOGGING_SPEC=DEBUG
+      - ORDERER_GENERAL_LISTENADDRESS=0.0.0.0
+      - ORDERER_GENERAL_GENESISMETHOD=file
+      - ORDERER_GENERAL_GENESISFILE=/var/hyperledger/orderer/orderer.genesis.block
+      - ORDERER_GENERAL_LOCALMSPID=OrdererMSP
+      - ORDERER_GENERAL_LOCALMSPDIR=/var/hyperledger/orderer/msp
+      # enabled TLS
+      - ORDERER_GENERAL_TLS_ENABLED=true
+      - ORDERER_GENERAL_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_GENERAL_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_GENERAL_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_KAFKA_TOPIC_REPLICATIONFACTOR=1
+      - ORDERER_KAFKA_VERBOSE=true
+      - ORDERER_GENERAL_CLUSTER_CLIENTCERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_GENERAL_CLUSTER_CLIENTPRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_GENERAL_CLUSTER_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+    working_dir: /opt/gopath/src/github.com/hyperledger/fabric
+    command: orderer
+```
+
+## Define network config options (block creation options, etc)
+### Links to Docs
+[Docs » Operations Guides » Updating a Channel Configuration](https://hyperledger-fabric.readthedocs.io/en/release-1.4/config_update.html#editing-a-config)
+[Docs » Tutorials » Adding an Org to a Channel](https://hyperledger-fabric.readthedocs.io/en/release-1.4/channel_update_tutorial.html)
+
+### configtx.yaml
+
+
+``` javascript
+{
+  "Orderer.BatchSize.absolute_max_bytes": 102760448,
+  "Orderer.BatchSize.max_message_count": 10,
+  "Orderer.BatchSize.preferred_max_bytes": 524288,
+  "Orderer.BatchTimeout": "2s",
+  "Orderer.MaxChannels": "1000", // defautl set 0 , this implies no maximum number of channels
+}
+``` 
+Channel config-block can be handled with configtxlator.
+
+## Enable TLS for communication
