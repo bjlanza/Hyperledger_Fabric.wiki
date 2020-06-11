@@ -358,3 +358,88 @@ services:
 Channel config-block can be handled with configtxlator.
 
 ## Enable TLS for communication
+[Docs » Operations Guides » Securing Communication With Transport Layer Security (TLS)](https://hyperledger-fabric.readthedocs.io/en/release-1.4/enable_tls.html)
+
+``` Javascript
+# orderer 
+# enabled TLS
+- ORDERER_GENERAL_TLS_ENABLED=true
+- ORDERER_GENERAL_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+- ORDERER_GENERAL_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+- ORDERER_GENERAL_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+# TLS client
+- ORDERER_GENERAL_TLS_CLIENTAUTHREQUIRED=true
+- ORDERER_GENERAL_TLS_CLIENTROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+
+# enabled kafka client TLS
+- ORDERER_KAFKA_SERVER=kafkaserver
+- ORDERER_KAFKA_VERBOSE=true
+- ORDERER_KAFKA_TLS_ENABLED=true
+- ORDERER_KAFKA_TLS_PRIVATEKEY_FILE=/var/hyperledger/orderer/kafka/tls/client.key
+- ORDERER_KAFKA_TLS_CERTIFICATE_FILE=/var/hyperledger/orderer/kafka/tls/client.crt
+- ORDERER_KAFKA_TLS_ROOTCAS_FILE=/var/hyperledger/orderer/kafka/tls/ca.crt
+
+# peer
+- CORE_PEER_TLS_ENABLED=true
+- CORE_PEER_TLS_CERT_FILE=/etc/hyperledger/fabric/tls/server.crt
+- CORE_PEER_TLS_KEY_FILE=/etc/hyperledger/fabric/tls/server.key
+- CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/tls/ca.crt
+# TLS client
+- CORE_PEER_TLS_CLIENTAUTHREQUIRED=true
+- CORE_PEER_TLS_CLIENTROOTCAS_FILES=
+- CORE_PEER_TLS_CLIENTCERT_FILE=
+- CORE_PEER_TLS_CLIENTKEY_FILE=
+
+# CLI
+CORE_PEER_TLS_ENABLED = true
+CORE_PEER_TLS_ROOTCERT_FILE=
+# TLS client
+CORE_PEER_TLS_CLIENTAUTHREQUIRED = true
+CORE_PEER_TLS_CLIENTCERT_FILE = 
+CORE_PEER_TLS_CLIENTKEY_FILE =
+```
+
+## Generate genesis block
+``` console
+cryptogen generate --config=./crypto-config.yaml
+export FABRIC_CFG_PATH=$PWD
+configtxgen -profile TwoOrgsOrdererGenesis -channelID byfn-sys-channel -outputBlock ./channel-artifacts/genesis.block
+configtxgen -profile SampleDevModeKafka -channelID byfn-sys-channel -outputBlock ./channel-artifacts/genesis.block
+
+```
+
+## Configure service discovery node (e.g. peer and orderer addresses)
+### Links to Docs
+[Docs » Commands Reference » Service Discovery CLI](https://hyperledger-fabric.readthedocs.io/en/release-1.4/discovery-cli.html)
+
+### Config
+CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer1.org1.example.com:8051
+
+``` javascript
+discover --configFile conf.yaml --peerTLSCA tls/ca.crt --userKey msp/keystore/ea4f6a38ac7057b6fa9502c2f5f39f182e320f71f667749100fe7dd94c23ce43_sk --userCert msp/signcerts/User1\@org1.example.com-cert.pem  --MSP Org1MSP saveConfig
+
+# Peer membership query
+discover --configFile conf.yaml peers --channel mychannel  --server peer0.org1.example.com:7051
+
+# Configuration query
+discover --configFile conf.yaml config --channel mychannel  --server peer0.org1.example.com:7051
+# certificates base64 decoded
+discover --configFile conf.yaml config --channel mychannel  --server peer0.org1.example.com:7051 | jq .msps.OrdererOrg.root_certs[0] | sed "s/\"//g" | base64 --decode | openssl x509 -text -noout
+
+# Endorsers query
+discover --configFile conf.yaml endorsers --channel mychannel  --server peer0.org1.example.com:7051 --chaincode mycc
+```
+
+The client connects to the blockchain-network node based on the SDK  
+In order to respond well to dynamically changing environments, discovery-service must provide the necessary information.  
+In other words, this is the setting to run discovery-service in peer.  
+If peer has EXTERNAL_ENDPOINT set, it can be released  
+> CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer1.org1.example.com:8051  
+It is convenient to save the configuration file.  
+> discover --configFile conf.yaml --MSP Org1MSP saveConfig
+You can query the peer's MSP information.  
+> discover --configFile conf.yaml peers --channel mychannel --server peer0.org1.example.com:7051  
+You can query config information.  
+> discover --configFile conf.yaml config --channel mychannel --server peer0.org1.example.com:7051
+You can query endorser policy information  
+> discover --configFile conf.yaml endorsers --channel mychannel --server peer0.org1.example.com:7051 --chaincode mycc
