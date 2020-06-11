@@ -434,12 +434,22 @@ The client connects to the blockchain-network node based on the SDK
 In order to respond well to dynamically changing environments, discovery-service must provide the necessary information.  
 In other words, this is the setting to run discovery-service in peer.  
 If peer has EXTERNAL_ENDPOINT set, it can be released  
-**CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer1.org1.example.com:8051**  
+```
+CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer1.org1.example.com:8051 
+```
 It is convenient to save the configuration file.  
-**discover --configFile conf.yaml --MSP Org1MSP saveConfig**  
+```
+discover --configFile conf.yaml --MSP Org1MSP saveConfig  
+```
 You can query the peer's MSP information.  
-**discover --configFile conf.yaml peers --channel mychannel --server peer0.org1.example.com:7051  **
+```
+discover --configFile conf.yaml peers --channel mychannel --server peer0.org1.example.com:7051
+```
 You can query config information.    
-**discover --configFile conf.yaml config --channel mychannel --server peer0.org1.example.com:7051**
+```
+discover --configFile conf.yaml config --channel mychannel --server peer0.org1.example.com:7051
+```
 You can query endorser policy information  
-**discover --configFile conf.yaml endorsers --channel mychannel --server peer0.org1.example.com:7051 --chaincode mycc**
+```
+discover --configFile conf.yaml endorsers --channel mychannel --server peer0.org1.example.com:7051 --chaincode mycc
+```
