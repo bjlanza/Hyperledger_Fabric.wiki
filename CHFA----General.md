@@ -46,3 +46,29 @@
 * Exam tips ([https://training.linuxfoundation.org/wp-content/uploads/2019/08/CHFA-Important-Tips-v1.5.pdf](https://training.linuxfoundation.org/wp-content/uploads/2019/08/CHFA-Important-Tips-v1.5.pdf))
 * Exam FAQ ([https://training.linuxfoundation.org/wp-content/uploads/2019/08/CHFA-FAQ-v1.5.pdf](https://training.linuxfoundation.org/wp-content/uploads/2019/08/CHFA-FAQ-v1.5.pdf))
 * Certification & Confidentiality Agreement ([https://training.linuxfoundation.org/wp-content/uploads/2019/05/HL-Certification-and-Confidentiality-Agreement-May-2019.pdf](https://training.linuxfoundation.org/wp-content/uploads/2019/05/HL-Certification-and-Confidentiality-Agreement-May-2019.pdf))
+
+
+# CHFA Environment  
+
+* Each task on this exam must be completed on a designated Fabric node, most of which run Fabric under ​docker/docker-compose​.  
+* Most​ of the networks are based off of ​byfn​ with configuration files located under /srv/fabric-samples​, unless otherwise noted in the instructions.  
+* For most tasks, you can connect to the CLI node with a command such as:  
+
+```
+docker exec -it cli bash
+```
+
+* At the start of each task, you will be directed to which Fabric node you should ​ssh​ to in order to complete the task.  
+* You can ssh to a Fabric node with a command such as:  
+```
+ssh fabadm@<nodename>
+```
+
+* The ​fabadm​ user should be used for all tasks, unless otherwise indicated.  
+* You can assume elevated privileges on any node by issuing the following command:  
+```
+sudo -i
+```
+* You can also use ​sudo​ to execute commands with elevated privileges at any time.  
+* You must return to the base node (hostname ​node-1​) after completing each task.  
+* The exam is based on Fabric v1.4  
