@@ -98,7 +98,7 @@ The endorse-peer distributes private-data between organizations as well.
 
 ## Modify or upgrade chaincode
 ``` console
-peer chaincode instantiate -o {orderer주소} -C {channel이름} -n {chaincode새이름2} -l java -v 2.0 -c '{"function":"init","Args":[ ... ]}' -P 'AND ("Org1.member","Org2.member", ... )'
+peer chaincode instantiate -o {orderer address} -C {channel} -n {chaincode name} -l java -v 2.0 -c '{"function":"init","Args":[ ... ]}' -P 'AND ("Org1.member","Org2.member", ... )'
 ```
 ``` console
 peer chaincode upgrade -o orderer.example.com:7050 --tls $CORE_PEER_TLS_ENABLED --cafile $ORDERER_CA -C $CHANNEL_NAME -n mycc -v 2.0 -c '{"Args":["init","a","90","b","210"]}' -P "OR ('Org1MSP.peer','Org2MSP.peer','Org3MSP.peer')"
