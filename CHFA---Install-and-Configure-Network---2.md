@@ -2,8 +2,8 @@
 
 ## Modify the world state database configuration
 ### Relevant Docs
-[Docs » Tutorials » Using CouchDB](https://hyperledger-fabric.readthedocs.io/en/release-1.4/couchdb_tutorial.html)
-[Docs » Architecture Reference » CouchDB as the State Database](https://hyperledger-fabric.readthedocs.io/en/release-1.4/couchdb_as_state_database.html)
+[Docs » Tutorials » Using CouchDB](https://hyperledger-fabric.readthedocs.io/en/release-1.4/couchdb_tutorial.html)  
+[Docs » Architecture Reference » CouchDB as the State Database](https://hyperledger-fabric.readthedocs.io/en/release-1.4/couchdb_as_state_database.html)  
 
 ### 1. Enable CouchDB in Hyperledger Fabric
 ``` javascript
@@ -340,8 +340,8 @@ services:
 
 ## Define network config options (block creation options, etc)
 ### Links to Docs
-[Docs » Operations Guides » Updating a Channel Configuration](https://hyperledger-fabric.readthedocs.io/en/release-1.4/config_update.html#editing-a-config)
-[Docs » Tutorials » Adding an Org to a Channel](https://hyperledger-fabric.readthedocs.io/en/release-1.4/channel_update_tutorial.html)
+[Docs » Operations Guides » Updating a Channel Configuration](https://hyperledger-fabric.readthedocs.io/en/release-1.4/config_update.html#editing-a-config)  
+[Docs » Tutorials » Adding an Org to a Channel](https://hyperledger-fabric.readthedocs.io/en/release-1.4/channel_update_tutorial.html)  
 
 ### configtx.yaml
 
